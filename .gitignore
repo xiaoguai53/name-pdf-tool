@@ -1,0 +1,43 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor and OS files
+.codebuddy/
+.workbuddy/
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Runtime outputs
+*.log
+*.tmp
+*.temp
+downloads/
+output/
+outputs/
+results/
+
+# Local secrets/config
+.env
+.env.*
+!.env.example
+
+# Input/output documents
+*.pdf
+*.docx
+*.xlsx
+*.xls
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
