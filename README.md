@@ -1,6 +1,6 @@
-# Little Monster PDF Tool 👾
+# Little Monster PDF Tool
 
-Research paper batch rename and chart extraction tool - Integrated optimized version
+给已经命名的 PDF 补上缺失的出版年份。只改当前文件夹里的文件名，不改标题，也不进入子文件夹。
 
 ## Quick Start
 
@@ -21,101 +21,47 @@ Double-click `启动工具.bat` to run!
    python main.py
    ```
 
-## Features
+## 只补年份
 
-### 📚 Batch Rename
-- Auto-identify paper type: C(Chinese) / CE(Chinese English) / RE(Foreign English)
-- Smart classification: Simulation / Experiment
-- Auto-extract publication year
-- Auto-translate foreign paper titles
-- Duplicate name prevention
+出版年份只从前两页正文里取，按这个顺序：
 
-### 📸 Smart Chart Extraction (Enhanced v3)
-- **Tables**: 
-  - Auto-extract with caption/title from above
-  - Filter out header/footer content (www., nature, doi, etc.)
-  - Smart caption detection (closest 3 lines to table)
-- **Figures**: 
-  - **Smart region detection**: Find blank areas above caption
-  - **Subfigure support**: Handle (a), (b), (c) labels correctly
-  - **Header detection**: Automatically skip page headers
-  - **Overlap prevention**: Avoid duplicate extraction
-  - Height validation (100px - 50% of page height)
-  - Horizontal margin cropping (8% each side)
-  - Detailed region logging (top-bottom coordinates)
-- Support multiple formats: Fig.1, Figure 2, 图1, Fig.1.1, etc.
-- Generate Word summary with statistics
-- High-resolution screenshots (200 DPI)
-- Detailed extraction log
+- `文章编号：0258-8013 (2010)`、`《工业控制计算机》2009年`、`2022 年 第 67卷`
+- `Vol.30 No.23 Aug.15, 2010`、`科学通报,2022`、`Chin Sci Bull, 2022`
+- 页眉里的 `j.issn.….2021.11`、`Fuel 368 (2024)`、`Feb. 2025`
 
-## Usage
+不使用 PDF 创建时间，也不使用收稿日期、修回、接受、网络版发表、Available online。同一页上正式刊期和网络版日期同时出现时，用正式刊期。两个年份得分相同则不改名，并在日志里写出来。
 
-### Batch Rename
-1. Select folder containing PDF files
-2. (Optional) Check "Force Rename"
-3. Click "批量重命名" button
-4. Check logs for progress
+文件名里已经有独立的四位年份就跳过。`20XX` 会换成读到的年份。出版商文件名里夹着的数字（例如 `S0306261920317396`）不当成年份。目标文件名已经存在时不覆盖。
 
-### Chart Extraction
-1. Click "图表提取" button
-2. Select a single PDF file
-3. Wait for processing
-4. Word document saved next to original file
+命令行预览：
 
-## Naming Format
-
-```
-[Type] [Method] [Title] [Year].pdf
+```bash
+python main.py --fill "C:\文件夹" --dry-run
 ```
 
-Examples:
-- `C 模拟 燃料电池性能 2024.pdf`
-- `RE 实验 质子交换膜 2023.pdf`
+去掉 `--dry-run` 才会改名。
+
+## 图表提取
+
+以前公开发布的 `main.py` 在重命名函数中途截断，图表提取的代码不在仓库里。v6.1 没有重写这部分，窗口里的对应按钮只会说明这一点。
 
 ## Dependencies
 
-- pdfplumber - PDF content extraction
-- translators - Online translation
-- python-docx - Word document generation
-- urllib3==2.0.7 - Fixed version for compatibility
-
-## Troubleshooting
-
-### Common Issues
-
-**Issue: Import error with urllib3.exceptions**
-```
-ModuleNotFoundError: No module named 'urllib3.exceptions'
-```
-**Solution:**
-```bash
-pip uninstall -y urllib3
-pip install urllib3==2.0.7
-```
-
-**Issue: Program won't start**
-- Ensure Python 3.7+ is installed
-- Run `启动工具.bat` to auto-install dependencies
-- Check if all dependencies are installed
-
-**Issue: Translation not working**
-- Requires network connection
-- Uses Bing Translation API
+- pdfplumber：读取 PDF 正文
 
 ## Notes
 
-- Only works with text-extractable PDFs (not scanned)
-- Translation requires internet connection
-- Chart extraction may take tens of seconds
+扫描件如果抽不出文字，文件名保持原样，日志里会写「正文没有可提取的文字」。需要 Python 3.7 以上。
 
 ## Version
 
-v5.0 Ultimate - Integrated optimized clean version
+v6.1：只补出版年份。
 
 ## File Description
 
-- `main.py` - Main program
-- `requirements.txt` - Dependency list
-- `README.md` - Documentation
-- `启动工具.bat` - Windows quick start (Recommended)
-- `install.bat` - Windows dependency installation
+- `main.py`：窗口和命令行
+- `yearfill.py`：从刊头读取年份并生成新文件名
+- `tests/test_yearfill.py`：卫东 2010、褚磊民 2009、刘丽娜 2022 这几条规则
+- `requirements.txt`
+- `启动工具.bat`
+- `install.bat`

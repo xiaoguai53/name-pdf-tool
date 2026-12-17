@@ -1,11 +1,12 @@
 @echo off
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
-title Little Monster PDF Tool v5.0
+title Little Monster PDF Tool v6.1
 
 cls
 echo ========================================
-echo   Little Monster PDF Tool v5.0
+echo   Little Monster PDF Tool v6.1
+echo   只补出版年份
 echo ========================================
 echo.
 
@@ -25,17 +26,17 @@ echo.
 
 :: Check dependencies
 echo [2/3] Checking dependencies...
-python -c "import pdfplumber, translators, docx" >nul 2>&1
+python -c "import pdfplumber" >nul 2>&1
 if %errorlevel% neq 0 (
     echo Dependencies not found. Installing...
     echo.
-    pip install --quiet pdfplumber translators python-docx
+    pip install --quiet pdfplumber
     if %errorlevel% neq 0 (
         echo.
         echo [ERROR] Failed to install dependencies!
         echo Please try these commands manually:
         echo   pip install --upgrade pip
-        echo   pip install pdfplumber translators python-docx
+        echo   pip install pdfplumber
         echo.
         pause
         exit /b 1
