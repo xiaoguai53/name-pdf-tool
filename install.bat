@@ -6,6 +6,7 @@ echo Installing Little Monster Dependencies
 echo ========================================
 echo.
 
+:: Check pip
 pip --version >nul 2>&1
 if %errorlevel% neq 0 (
     echo [ERROR] pip not found!
@@ -14,8 +15,14 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-echo Installing pdfplumber...
+echo [1/3] Installing pdfplumber...
 pip install pdfplumber
+
+echo [2/3] Installing translators...
+pip install translators
+
+echo [3/3] Installing python-docx...
+pip install python-docx
 
 echo.
 echo ========================================
